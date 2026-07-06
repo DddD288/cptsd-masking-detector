@@ -49,7 +49,7 @@ C3	人际关系障碍（难以亲近他人、疏离感）
 ```bash
 pip install anthropic pyyaml
 export ANTHROPIC_API_KEY="你的key"
-python main.py
+cptsd_chat.py
 ```
 文件结构
 ```
@@ -57,7 +57,7 @@ cptsd-masking-detector/
 ├── README.md               # 本文件
 ├── system_prompt.md        # 核心系统提示词（项目的灵魂，可独立迭代）
 ├── masking_features.yaml   # 掩盖特征表（种子版，欢迎共建）
-├── main.py                 # 命令行对话原型
+├── cptsd_chat.py           # 命令行对话原型
 └── SAFETY.md               # 安全边界与伦理设计
 ```
 路线图
