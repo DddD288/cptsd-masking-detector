@@ -1,0 +1,62 @@
+# 掩盖（Masking）特征表 · 种子版 v0.1
+# 结构说明：
+#   category: 特征类别
+#   patterns: 语言模式示例（用于规则层匹配 / 提示词参考 / 未来标注参考）
+#   note: 识别要点（什么情况下算，什么情况下不算）
+# 欢迎 PR 补充，尤其是方言表达和英文对应表达。
+
+masking_toward_pain:          # 方向一：掩盖痛苦
+  - category: 淡化词
+    patterns_zh: ["还好", "没事", "习惯了", "也没什么", "不算什么", "都过去了", "小事", "无所谓"]
+    patterns_en: ["I'm fine", "it's okay", "used to it", "no big deal", "whatever", "it's nothing"]
+    note: 单独出现不算；需结合上文内容的严重程度判断落差。
+
+  - category: 内容与语气落差
+    patterns_zh: ["（用平静陈述句描述重大创伤）", "（描述被忽视/被伤害时不带任何情绪词）"]
+    patterns_en: ["(describing trauma in flat declarative tone)"]
+    note: 核心信号。内容权重高但情绪词密度为零，是最典型的掩盖形态。
+
+  - category: 理智化 / 距离化
+    patterns_zh: ["从心理学角度来说", "我分析了一下", "客观来讲", "（把自己的经历用第三人称或理论框架转述）"]
+    patterns_en: ["objectively speaking", "if you analyze it", "from a psychological perspective"]
+    note: 分析本身不是问题；信号在于每当接近感受层面就切换到分析模式。
+
+  - category: 话题转移
+    patterns_zh: ["（在感受问题后突然聊学习/工作/无关话题）", "对了", "话说回来", "先不说这个"]
+    patterns_en: ["anyway", "by the way", "let's not talk about this"]
+    note: 检测点是"转移发生的位置"——紧跟在触及感受的提问之后。
+
+  - category: 抢先幽默化 / 自嘲
+    patterns_zh: ["哈哈哈（后接沉重内容）", "笑死", "我就是个笑话", "惨还挺好笑的"]
+    patterns_en: ["lol (followed by heavy content)", "it's actually funny how bad it is"]
+    note: 在他人可能表达同情之前先把事件降格为玩笑。
+
+  - category: 躯体化替代
+    patterns_zh: ["胸口闷", "睡不好", "没胃口", "头疼", "肩膀很紧"]
+    patterns_en: ["chest feels tight", "can't sleep", "no appetite"]
+    note: 东亚语境高频。身体症状可能是情绪的唯一出口；不应直接跳过去问情绪，先接住身体感受。
+
+  - category: 过度承担 / 懂事化
+    patterns_zh: ["不想给别人添麻烦", "他们也不容易", "是我自己想太多", "我应该更懂事"]
+    patterns_en: ["I don't want to be a burden", "they had it hard too", "I'm probably overthinking"]
+    note: 把自身痛苦的合法性让渡给他人处境；C2 负性自我概念的常见入口。
+
+masking_fabricated_response:  # 方向二：伪造反应（更隐蔽）
+  - category: 套话式共情
+    patterns_zh: ["好惨", "太可怜了", "好可爱", "（社交位置正确但无任何体验细节的回应）"]
+    patterns_en: ["that's terrible", "so sad", "(socially correct but detail-free responses)"]
+    note: 出现在用户转述自己如何回应他人时；提示其真实感受通道可能未被激活。
+
+  - category: 情绪词空转
+    patterns_zh: ["我很难过吧大概", "应该算开心", "（情绪词后接不确定后缀）"]
+    patterns_en: ["I guess I'm sad", "happy, I suppose"]
+    note: 情绪词 + 不确定修饰 = 可能在报告"应该有的情绪"而非体验到的情绪（述情障碍相关）。
+
+cultural_context_markers:     # 文化语境标记（不是掩盖，是需要加权理解的背景）
+  - category: 家庭压力源
+    patterns_zh: ["让着弟弟/妹妹", "别人家的孩子", "面子", "孝顺", "成绩", "不能丢脸", "考不好对不起父母"]
+    note: 这些词出现时，相关叙述的创伤权重应上调而非下调——"很平常"的表述下可能是长期的情感忽视。
+
+  - category: 表达规范
+    patterns_zh: ["哭有什么用", "情绪化解决不了问题", "要坚强", "忍一忍就过去了"]
+    note: 内化的表达抑制规范；用户复述这些话时，注意是谁最初对其说的。
